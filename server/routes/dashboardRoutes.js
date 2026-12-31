@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { protect } from "../middleware/auth.js";
+import { summary, analytics, employees, notifications, markNotificationRead } from "../controllers/dashboardController.js";
+const router = Router();
+router.use(protect);
+router.get("/summary", summary);
+router.get("/analytics", analytics);
+router.get("/employees", employees);
+router.get("/notifications", notifications);
+router.patch("/notifications/:id/read", markNotificationRead);
+export default router;

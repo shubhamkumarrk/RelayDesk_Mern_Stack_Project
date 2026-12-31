@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { protect } from "../middleware/auth.js";
+import { createHandoff, listHandoffs, getHandoff, updateHandoff, deleteHandoff, acknowledge, reject, updateStatus, activities } from "../controllers/handoffController.js";
+const router = Router();
+router.use(protect);
+router.route("/").get(listHandoffs).post(createHandoff);
+router.route("/:id").get(getHandoff).put(updateHandoff).delete(deleteHandoff);
+router.patch("/:id/acknowledge", acknowledge);
+router.patch("/:id/reject", reject);
+router.patch("/:id/status", updateStatus);
+router.get("/:id/activities", activities);
+export default router;
